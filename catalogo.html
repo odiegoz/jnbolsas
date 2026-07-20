@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JN Bolsas | A Coleção</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Manrope', 'sans-serif'] },
+                    colors: {
+                        jn: { bg: '#FFFFFF', textDark: '#2D3134', textLight: '#7A7A7A', blue: '#94B4C4', sand: '#EAE1D3', button: '#3A3A3A' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-outline { color: transparent; -webkit-text-stroke: 1px #D1D5DB; font-size: 8rem; line-height: 1; font-weight: 800; font-family: 'Manrope', sans-serif; }
+        .img-hover-zoom:hover img, .img-hover-zoom:hover .placeholder-text { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-jn-bg text-jn-textDark font-sans antialiased overflow-x-hidden">
+
+    <!-- BARRA DE ALERTA DO ADMIN -->
+    <div id="top-alert" class="bg-red-600 text-white text-xs font-bold text-center py-2.5 hidden w-full z-[60] relative">
+        <span id="alert-text"></span>
+        <button onclick="document.getElementById('top-alert').style.display='none'" class="ml-4 underline opacity-80 hover:opacity-100">Fechar</button>
+    </div>
+
+    <!-- CABEÇALHO LIMPO -->
+    <header class="w-full py-6 px-8 flex items-center justify-between max-w-7xl mx-auto bg-white z-50 relative border-b border-gray-100">
+        <div class="flex items-center space-x-12">
+            <a href="index.html" class="text-2xl font-display font-bold text-jn-button flex items-center">
+                <svg class="w-6 h-6 mr-2 text-jn-blue" fill="currentColor" viewBox="0 0 24 24"><path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v11c0 2.2 1.8 4 4 4h10c2.2 0 4-1.8 4-4V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3z"/></svg>
+                JN Bolsas
+            </a>
+        </div>
+        
+        <nav class="hidden md:flex space-x-8 text-sm font-semibold text-jn-button">
+            <a href="index.html#empresa" class="text-jn-textLight hover:text-jn-button transition">A Empresa</a>
+            <a href="#" class="text-jn-textDark border-b-2 border-jn-button pb-1">Coleção</a>
+            <a href="index.html#proposta" class="text-jn-textLight hover:text-jn-button transition">Solicitar Proposta</a>
+        </nav>
+        
+        <div class="flex items-center space-x-6 text-sm font-medium">
+            <a href="index.html#proposta" class="bg-jn-button text-white px-6 py-2.5 rounded-full text-xs hover:bg-black transition-colors shadow-sm hidden md:block">Fale Conosco</a>
+        </div>
+    </header>
+
+    <!-- SEÇÃO PRINCIPAL: CATÁLOGO -->
+    <section class="max-w-7xl mx-auto px-8 py-24 min-h-[60vh]">
+        
+        <!-- Cabeçalho da Seção -->
+        <div class="flex items-center mb-16">
+            <span class="text-outline mr-6">02</span>
+            <div class="h-[1px] bg-gray-300 flex-grow max-w-sm mr-8"></div>
+            <h2 class="text-3xl font-display font-extrabold text-jn-button tracking-tight">A Coleção</h2>
+        </div>
+
+        <!-- Filtros Dinâmicos -->
+        <div id="filtros" class="flex flex-wrap gap-x-8 gap-y-3 mb-12 border-b border-gray-100 pb-4 text-sm font-semibold hidden">
+            <button data-categoria="Todos" onclick="filtrarCategoria('Todos', this)" class="filtro-btn text-jn-textDark border-b-2 border-jn-textDark pb-1">Todos os Modelos</button>
+            <!-- Os botões de categoria entrarão aqui automaticamente -->
+        </div>
+
+        <!-- Estado de Carregamento -->
+        <div id="catalogo-loading" class="text-sm text-jn-textLight py-12 text-center flex flex-col items-center justify-center">
+            <svg class="animate-spin h-8 w-8 text-jn-blue mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            Carregando portfólio...
+        </div>
+        
+        <!-- Estado de Erro -->
+        <div id="catalogo-erro" class="hidden text-sm text-red-500 py-12 text-center bg-red-50 rounded-xl border border-red-100">
+            Não foi possível carregar o catálogo no momento. Tente atualizar a página.
+        </div>
+
+        <!-- Grid de Produtos -->
+        <div id="catalogo-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"></div>
+
+    </section>
+
+    <!-- RODAPÉ COMPACTO -->
+    <footer class="bg-gray-50 border-t border-gray-200 py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-8 text-center text-xs text-gray-400">
+            <p>&copy; 2026 JN BOLSAS INDÚSTRIA E COMÉRCIO EIRELI. <a href="index.html" class="underline hover:text-jn-button ml-2">Voltar ao Início</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // COLE AQUI O MESMO LINK DO GOOGLE APPS SCRIPT QUE VOCÊ COLOCOU NO ADMIN E NO INDEX!
+        const URL_CATALOGO_API = "https://script.google.com/macros/s/AKfycbx-cq0vAqwAZkh-Z9-AwLw2LPRMq1eBq0PGhy3MnYEdrqbb1_Aa4IaiiXY4ledobADn/exec";
+
+        let todosProdutos = [];
+
+        async function carregarCatalogo() {
+            const loading = document.getElementById('catalogo-loading');
+            const erro = document.getElementById('catalogo-erro');
+            const filtros = document.getElementById('filtros');
+
+            try {
+                const resposta = await fetch(URL_CATALOGO_API);
+                const data = await resposta.json();
+
+                // 1. Tratamento do Alerta
+                if (data.alerta && (data.alerta.ativo === true || data.alerta.ativo === "true")) {
+                    document.getElementById('alert-text').innerText = data.alerta.texto;
+                    document.getElementById('top-alert').style.display = 'block';
+                }
+
+                // 2. Tratamento dos Produtos
+                if (!data.produtos || !Array.isArray(data.produtos)) {
+                    throw new Error("Formato de dados inesperado");
+                }
+
+                todosProdutos = data.produtos;
+                
+                // Exibir os produtos e revelar os filtros
+                montarFiltros(todosProdutos);
+                renderizarProdutos(todosProdutos);
+                
+                loading.classList.add('hidden');
+                filtros.classList.remove('hidden');
+
+            } catch (e) {
+                console.error('Erro ao carregar catálogo:', e);
+                loading.classList.add('hidden');
+                erro.classList.remove('hidden');
+            }
+        }
+
+        function montarFiltros(produtos) {
+            // Pega categorias únicas ignorando linhas vazias
+            const categorias = [...new Set(produtos.map(p => p.categoria).filter(c => c && c.trim() !== ''))];
+            const container = document.getElementById('filtros');
+
+            categorias.forEach(cat => {
+                const btn = document.createElement('button');
+                btn.textContent = cat;
+                btn.className = "filtro-btn text-jn-textLight hover:text-jn-button transition pb-1";
+                btn.onclick = () => filtrarCategoria(cat, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function filtrarCategoria(categoria, btnClicado) {
+            // Atualiza os estilos dos botões (qual está ativo)
+            document.querySelectorAll('.filtro-btn').forEach(b => {
+                b.classList.remove('text-jn-textDark', 'border-b-2', 'border-jn-textDark');
+                b.classList.add('text-jn-textLight');
+            });
+            btnClicado.classList.add('text-jn-textDark', 'border-b-2', 'border-jn-textDark');
+            btnClicado.classList.remove('text-jn-textLight');
+
+            // Filtra o array
+            const filtrados = categoria === 'Todos'
+                ? todosProdutos
+                : todosProdutos.filter(p => p.categoria === categoria);
+
+            renderizarProdutos(filtrados);
+        }
+
+        function renderizarProdutos(produtos) {
+            const grid = document.getElementById('catalogo-grid');
+            grid.innerHTML = '';
+
+            if (produtos.length === 0) {
+                grid.innerHTML = '<p class="text-jn-textLight text-sm col-span-full text-center py-12">Nenhum produto cadastrado nesta categoria ainda.</p>';
+                return;
+            }
+
+            produtos.forEach(produto => {
+                const card = document.createElement('div');
+                card.className = "group cursor-pointer flex flex-col h-full";
+                
+                // Formata o card. Se não tiver imagem, exibe um bloco com texto.
+                card.innerHTML = `
+                    <div class="w-full h-80 bg-jn-sand/20 rounded-2xl mb-6 flex items-center justify-center overflow-hidden img-hover-zoom relative transition-all duration-300 group-hover:shadow-md border border-gray-100">
+                        ${produto.imagem_url && produto.imagem_url.includes('http')
+                            ? \`<img src="\${produto.imagem_url}" alt="\${produto.nome || 'Bolsa'}" class="w-full h-full object-cover transition-transform duration-700">\`
+                            : \`<span class="placeholder-text text-jn-button/30 font-display font-bold text-xl transition-transform duration-700">[ Sem Foto ]</span>\`
+                        }
+                    </div>
+                    <div class="flex-grow flex flex-col">
+                        <h3 class="text-lg font-bold font-display text-jn-button mb-1">\${produto.nome || 'Produto sem nome'}</h3>
+                        <p class="text-[10px] font-bold text-jn-textLight uppercase tracking-widest mb-3">\${produto.categoria || 'Linha Corporativa'}</p>
+                        <p class="text-sm text-jn-textLight line-clamp-3 mb-4 flex-grow">\${produto.descricao || ''}</p>
+                        <a href="index.html#proposta" class="text-xs font-bold text-jn-blue hover:text-jn-button uppercase tracking-widest transition-colors inline-flex items-center mt-auto">
+                            Solicitar Cotação
+                            <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Inicializa buscando os dados
+        carregarCatalogo();
+    </script>
+
+</body>
+</html>
